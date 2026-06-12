@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Circle Arena</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section id="menu" class="panel">
+        <div>
+          <p class="eyebrow">2-5 player arena shooter</p>
+          <h1>Circle Arena</h1>
+        </div>
+        <form id="joinForm" class="join-form">
+          <label for="nickname">Nickname</label>
+          <div class="join-row">
+            <input id="nickname" name="nickname" maxlength="16" autocomplete="nickname" placeholder="Player" autofocus>
+            <button type="submit">Play</button>
+          </div>
+          <p id="joinMessage" class="message" role="status"></p>
+        </form>
+      </section>
+
+      <section id="game" class="game hidden">
+        <canvas id="gameCanvas" width="1200" height="800"></canvas>
+        <div id="hud" class="hud">
+          <div class="hud-box">
+            <strong id="hudName">Player</strong>
+            <span>HP <b id="hudHp">100</b></span>
+            <span>Kills <b id="hudKills">0</b></span>
+          </div>
+          <div class="timer" id="timer">03:00</div>
+          <div class="scoreboard">
+            <h2>Players</h2>
+            <div id="scoreList"></div>
+          </div>
+        </div>
+        <section id="results" class="results hidden">
+          <h2 id="winnerText">Round Over</h2>
+          <div id="resultTable"></div>
+          <p id="restartText">Next round starts soon</p>
+        </section>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+  </body>
+</html>
